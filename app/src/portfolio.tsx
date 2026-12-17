@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { Intro, Curtain, CURTAIN_FADE_MS } from "./components/Intro";
+import { Lockup } from "./components/Lockup";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -58,6 +60,16 @@ const projects = [
   },
 ];
 export function Portfolio() {
+  const [stage, setStage] = useState(() =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? "live" : "intro"
+  );
+  const finishIntro = useCallback(() => setStage("landing"), []);
+  useEffect(() => {
+    if (stage !== "landing") return;
+    const timer = setTimeout(() => setStage("live"), CURTAIN_FADE_MS);
+    return () => clearTimeout(timer);
+  }, [stage]);
+  const entering = stage !== "live";
   const [index, select] = useState(0);
   const [opened, setOpen] = useState(false);
   const [view, setView] = useState<number | null>(null);
@@ -77,6 +89,7 @@ export function Portfolio() {
     if (view !== null) modal.current?.showModal();
   }, [view]);
   useEffect(() => {
+    if (entering) return;
     function key(e: KeyboardEvent) {
       if (e.altKey || e.ctrlKey || e.metaKey || (p.video && view !== null))
         return;
@@ -89,19 +102,21 @@ export function Portfolio() {
   });
   return (
     <>
-      <header>
+      {entering && <Curtain leaving={stage === "landing"} />}
+      {stage === "intro" && <Intro onDone={finishIntro} />}
+      <header inert={entering}>
         <a className="brand" href={base}>
-          <img alt="" src={base + "assets/logo/mark-source.svg"} />
-          Сулейман Шерипов
+          {stage !== "intro" && <Lockup animated aria-hidden="true" />}
+          Suleyman Sheripov
         </a>
         <a className="contact" href="mailto:suleyman.sheripov@icloud.com">
           Связаться <ArrowUpRight size={18} />
         </a>
       </header>
-      <main className={opened ? "spread" : ""}>
+      <main inert={entering} className={opened ? "spread" : ""}>
         <section inert={opened}>
           <div className="eyebrow">
-            <i /> Портфолио
+            <i /> Быстрое портфолио
           </div>
           <h1>
             AI-креатор

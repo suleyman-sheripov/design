@@ -1,12 +1,13 @@
 @import "tailwindcss";
 :root {
+  --color-sky: var(--lime);
   --lime: #c0fa50;
   --pad: clamp(28px, 6.4vw, 132px);
   color: #f6f6f3;
   background: #141516;
   font-family: "Golos Text", sans-serif;
 }
-body {
+body, .brand-curtain {
   background:
     radial-gradient(circle, #ffffff14 0.8px, transparent 1px) center/20px 20px,
     radial-gradient(ellipse at 72% 45%, #303232, transparent 52%),
@@ -43,13 +44,12 @@ header {
 .brand {
   font-weight: 500;
   letter-spacing: -0.04em;
-  font-size: 19px;
-  gap: 15px;
+  gap: 7px;
+  flex-direction: column;
+  line-height: 1;
+  font-size: 15px;
 }
-.brand img {
-  width: 47px;
-  filter: brightness(0) invert(1);
-}
+
 .contact {
   border: 1px solid #ffffff54;
   border-radius: 32px;
@@ -102,7 +102,7 @@ h1 {
   font-size: min(7.5vw, 11svh, 135px);
   font-weight: 500;
   line-height: 0.98;
-  letter-spacing: -0.079em;
+  letter-spacing: -0.065em;
   margin: 24px 0;
 }
 em {
@@ -393,9 +393,7 @@ body:has(dialog[open]) {
     font-size: 14px;
     gap: 8px;
   }
-  .brand img {
-    width: 30px;
-  }
+
   .contact {
     padding: 8px 11px;
     font-size: 13px;
@@ -466,3 +464,46 @@ body:has(dialog[open]) {
     transition: none;
   }
 }
+
+.brand-lockup {
+  position: relative;
+  z-index: 51;
+  width: 8.6em;
+}
+.brand-lockup svg { width: 100%; height: auto; }
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+.brand-intro-lockup {
+  width: min(84vw, 1040px);
+  aspect-ratio: 4644.65951 / 616;
+}
+.brand-intro-canvas, .brand-intro-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.brand-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  transition: opacity 450ms ease 650ms;
+}
+.brand-curtain.is-leaving { opacity: 0; }
+.intro-skip {
+  position: absolute;
+  right: var(--pad);
+  bottom: max(26px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff54;
+  border-radius: 32px;
+  font-size: 14px;
+}
+.intro-skip span { margin-left: 12px; color: var(--lime); }
+.intro-skip:hover { background: #ffffff21; }
