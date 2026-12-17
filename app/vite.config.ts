@@ -18,6 +18,7 @@ function siteBase(): string {
 
 export default defineConfig({
   base: siteBase(),
+  build: { rollupOptions: { input: ["index.html", "ai/index.html"] } },
   plugins: [react(), tailwindcss(), {
     name:'admin-directory-index',
     configureServer(server) {
