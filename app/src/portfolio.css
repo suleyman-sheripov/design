@@ -249,11 +249,9 @@ article .ffl-sheen {
     0 1px #fff5,
     0 -1px #000;
 }
+.portrait .print,
 .models .print {
   object-position: center top;
-}
-.portrait .print {
-  object-position: 50% 28%;
 }
 .sticker {
   position: absolute;

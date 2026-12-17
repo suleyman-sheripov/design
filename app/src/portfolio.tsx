@@ -33,6 +33,7 @@ function series(
   objects = false,
 ) {
   return {
+    layout: id === "boots" ? "" : "models",
     name: objects ? "Предметная съёмка" : "AI-модели",
     icon: objects ? Box : ScanFace,
     title,
@@ -178,6 +179,7 @@ function designProject(
   return {
     title,
     description,
+    layout: "",
     name: "Дизайн",
     icon: PanelsTopLeft,
     video: undefined,
@@ -221,14 +223,9 @@ function ProjectFolder({
   return (
     <motion.div
       inert={!present}
-      className={
-        "project-folder" +
-        (p.video
-          ? " film " + p.layout
-          : p.name === "AI-модели"
-            ? " models"
-            : "")
-      }
+      className={["project-folder", p.video && "film", p.layout]
+        .filter(Boolean)
+        .join(" ")}
       custom={direction}
       variants={flight}
       initial="enter"
