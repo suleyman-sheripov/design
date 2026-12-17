@@ -25,33 +25,99 @@ import "./portfolio.css";
 
 const base = import.meta.env.BASE_URL;
 const number = (i: number) => String(i + 1).padStart(2, "0");
-function photos(ids: number[], titles: string[]) {
-  return ids.map((id, i) => ({
-    image: base + "lookbook/" + id + ".jpg",
-    title: titles[i],
-    code: number(i),
-  }));
+function series(
+  id: string,
+  title: string,
+  description: string,
+  titles: [string, string, string, string],
+  objects = false,
+) {
+  return {
+    name: objects ? "Предметная съёмка" : "AI-модели",
+    icon: objects ? Box : ScanFace,
+    title,
+    description,
+    video: undefined,
+    sheets: titles.map((title, i) => ({
+      image: base + "lookbook/" + id + "-" + (i + 1) + ".webp",
+      title,
+      code: number(i),
+    })),
+  };
+}
+function film(
+  id: string,
+  title: string,
+  description: string,
+  duration: string,
+  layout = "",
+) {
+  return {
+    name: "Видео",
+    icon: Play,
+    title,
+    description,
+    duration,
+    layout,
+    video: base + "lookbook/" + id + ".mp4",
+    sheets: [{ image: base + "lookbook/" + id + ".webp", title }],
+  };
 }
 const projects = [
+  series(
+    "training",
+    "Тренировка",
+    "Две площадки для одной коллекции футболок. На улице силуэт выделяется на фоне синего неба, в зале свет скользит по плечам.",
+    ["На корте", "На солнце", "В зале", "Разминка"],
+  ),
+  series(
+    "navy",
+    "Navy",
+    "Тёмно-синий костюм в движении. От общего плана с мячом до крупного плана воротника и швов.",
+    ["С мячом", "Подача", "Воротник", "В движении"],
+  ),
+  series(
+    "strength",
+    "Силовая",
+    "Чёрная форма в светлой студии. Боковой свет от окна подчёркивает посадку футболки в движении и в паузах между подходами.",
+    ["Подъём гантели", "В полный рост", "Вид со спины", "Перерыв"],
+  ),
+  series(
+    "volley",
+    "KELME",
+    "Три расцветки волейбольной формы KELME. В одной серии собрал игровые позы, вид со спины и крупный план фактуры ткани.",
+    ["С мячом", "Разминка", "Фактура", "Спинка"],
+  ),
+  series(
+    "boots",
+    "Шиповки",
+    "Детские шиповки KELME на белом фоне. Для каждой расцветки выбрал свой ракурс, чтобы показать протектор, шнуровку и профиль.",
+    ["Протектор", "Пара", "Шнуровка", "Профиль"],
+    true,
+  ),
+  series(
+    "packs",
+    "Рюкзаки",
+    "Два цвета рюкзака Baoding Seiser. На модели виден размер рюкзака, а в открытом виде — устройство основного отделения.",
+    ["На плече", "Отделение", "На спине", "В руке"],
+    true,
+  ),
+  film(
+    "court",
+    "Бросок",
+    "Вертикальный ролик о баскетболе. Камера следует за игроком от первого удара мяча о паркет до броска над кольцом.",
+    "00:22",
+    "portrait",
+  ),
+  film(
+    "winter",
+    "GoodSports",
+    "Новогодний ролик для GoodSports. Грузовик с подарками едет по заснеженному городу, а на площади уже ждут Санту.",
+    "00:34",
+  ),
   {
-    name: "AI-модели",
-    title: "Fashion",
-    description:
-      "Четыре образа в разных условиях освещения. От прямого солнца на улице до цветного света в студии.",
-    icon: ScanFace,
-    demo: true,
-    sheets: photos([3, 6, 7, 21], ["Street style", "Solar", "Copper", "Neon"]),
-  },
-  {
-    name: "Предметная съёмка",
-    title: "Objects",
-    description:
-      "Стекло, матовый пластик и текстиль. Подборка примеров того, как свет и фон подчёркивают фактуру предмета.",
-    icon: Box,
-    demo: true,
-    sheets: photos([12, 10, 15, 13], ["Уход", "Парфюм", "Аксессуары", "Обувь"]),
-  },
-  {
+    duration: "00:05",
+    layout: "logo-film",
     name: "Видео",
     title: "SHERIPOV",
     description:
@@ -115,7 +181,7 @@ function designProject(
     name: "Дизайн",
     icon: PanelsTopLeft,
     video: undefined,
-    demo: false,
+
     sheets: files.map((file, i) => ({
       image: base + "content/work/" + file + ".webp",
       title: titles[i],
@@ -155,7 +221,14 @@ function ProjectFolder({
   return (
     <motion.div
       inert={!present}
-      className={"project-folder" + (p.video ? " film" : "")}
+      className={
+        "project-folder" +
+        (p.video
+          ? " film " + p.layout
+          : p.name === "AI-модели"
+            ? " models"
+            : "")
+      }
       custom={direction}
       variants={flight}
       initial="enter"
@@ -182,9 +255,9 @@ function ProjectFolder({
 }
 function projectInfo(p: (typeof projects)[number]) {
   return p.video
-    ? "Видео · 00:05"
-    : p.demo
-      ? "04 фото · Демо / Unsplash"
+    ? "Видео · " + p.duration
+    : p.name !== "Дизайн"
+      ? "04 фото"
       : p.sheets.length === 2
         ? "02 макета · UI/UX"
         : "04 макета · UI/UX";
@@ -414,9 +487,7 @@ export function Portfolio() {
                   <ArrowLeft />
                 </button>
               )}
-              <span>
-                {p.sheets[view].title} {p.demo ? "· Unsplash" : ""}
-              </span>
+              <span>{p.sheets[view].title}</span>
               {!p.video && (
                 <button aria-label="Вперёд" onClick={() => move(1)}>
                   <ArrowRight />

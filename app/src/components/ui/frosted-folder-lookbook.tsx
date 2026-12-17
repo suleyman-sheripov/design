@@ -754,10 +754,25 @@ export function FrostedFolderLookbook({
                   </strong>
                   <small>{subtitle}</small>
                 </span>
-                <span className="go">
-                  {video ? <Play fill="currentColor" /> : <ArrowUpRight />}
-                </span>
+                {!video && (
+                  <span className="go">
+                    <ArrowUpRight />
+                  </span>
+                )}
               </button>
+              {video && !open && (
+                <button
+                  type="button"
+                  className="go quick-play"
+                  aria-label={"Смотреть видео сразу — " + title}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onView?.(0);
+                  }}
+                >
+                  <Play fill="currentColor" />
+                </button>
+              )}
               <svg
                 className="ffl-pclip"
                 viewBox="0 0 24 94"

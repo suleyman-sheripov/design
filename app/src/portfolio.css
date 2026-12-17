@@ -249,6 +249,12 @@ article .ffl-sheen {
     0 1px #fff5,
     0 -1px #000;
 }
+.models .print {
+  object-position: center top;
+}
+.portrait .print {
+  object-position: 50% 28%;
+}
 .sticker {
   position: absolute;
   right: 1%;
@@ -381,7 +387,34 @@ article .jacket {
   margin: 8px auto 0;
   text-wrap: balance;
 }
-.film .print,
+.quick-play {
+  z-index: 1;
+  min-width: 42px;
+  padding: 0;
+  transition:
+    scale 0.2s,
+    background 0.2s;
+}
+.quick-play:hover,
+.quick-play:focus-visible {
+  scale: 1.09;
+  background: white;
+}
+.quick-play svg {
+  width: 49%;
+  translate: 5% 0;
+}
+.film.portrait .ffl-open .ffl-in {
+  height: 135%;
+  width: auto;
+  right: auto;
+  bottom: auto;
+  aspect-ratio: 0.59;
+}
+.film.portrait .ffl-photo img {
+  object-fit: cover;
+}
+.logo-film .print,
 .film .ffl-photo img {
   object-fit: contain;
   background: #efebdf;
