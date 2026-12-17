@@ -636,7 +636,7 @@ export function FrostedFolderLookbook({
           ref={shellRef}
           className="ffl-shell"
           style={{ width: fw, height: fh }}
-          onClick={() => (video ? onView?.(0) : toggle())}
+          onClick={() => toggle()}
           onPointerEnter={onHover(1)}
           onPointerLeave={onHover(0)}
         >
@@ -676,7 +676,11 @@ export function FrostedFolderLookbook({
                   onView?.(i);
                 }
               }}
-              aria-label={(sh.code ? sh.code + ": " : "") + sh.title}
+              aria-label={
+                video
+                  ? "Смотреть видео"
+                  : (sh.code ? sh.code + ": " : "") + sh.title
+              }
               aria-hidden={!open}
               onClick={(e) => {
                 if (m.current.open) {
@@ -687,6 +691,11 @@ export function FrostedFolderLookbook({
             >
               <div className="ffl-in">
                 <div className="ffl-photo">
+                  {video && (
+                    <span className="film-play">
+                      <Play fill="currentColor" />
+                    </span>
+                  )}
                   <img
                     src={sh.image}
                     alt={sh.alt || sh.title}
@@ -736,7 +745,13 @@ export function FrostedFolderLookbook({
                   <i />
                 </span>
                 <span className="legend">
-                  <strong>{title}</strong>
+                  <strong
+                    style={
+                      title.length > 10 ? { fontSize: "6.6cqw" } : undefined
+                    }
+                  >
+                    {title}
+                  </strong>
                   <small>{subtitle}</small>
                 </span>
                 <span className="go">
@@ -839,7 +854,7 @@ export function FrostedFolderLookbook({
           className="ffl-hint"
           style={{ bottom: L ? L.vp : 18, height: HINT_H }}
           aria-expanded={open}
-          onClick={() => (video ? onView?.(0) : toggle())}
+          onClick={() => toggle()}
         >
           <i aria-hidden="true" />
           {closeLabel}

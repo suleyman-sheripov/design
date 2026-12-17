@@ -7,7 +7,8 @@
   background: #141516;
   font-family: "Golos Text", sans-serif;
 }
-body, .brand-curtain {
+body,
+.brand-curtain {
   background:
     radial-gradient(circle, #ffffff14 0.8px, transparent 1px) center/20px 20px,
     radial-gradient(ellipse at 72% 45%, #303232, transparent 52%),
@@ -84,7 +85,6 @@ nav {
   transition: opacity 0.25s;
 }
 .eyebrow,
-.caption,
 .controls span {
   font: 12px monospace;
   letter-spacing: 0.13em;
@@ -313,8 +313,7 @@ article .ffl-sheen {
   width: 62%;
   height: auto;
 }
-.controls,
-.caption {
+.controls {
   white-space: nowrap;
   position: absolute;
   left: 71%;
@@ -338,11 +337,128 @@ article .ffl-sheen {
   color: #999;
   font-weight: 400;
 }
+.project-folder {
+  position: absolute;
+  inset: 0;
+}
+.project-folder[inert] {
+  pointer-events: none;
+}
+article .jacket {
+  touch-action: pan-x pinch-zoom;
+}
+.spread .project-folder {
+  top: 90px;
+}
 .caption {
-  top: 4%;
+  position: absolute;
+  top: 22px;
+  width: min(92%, 660px);
   left: 50%;
-  bottom: auto;
-  white-space: nowrap;
+  translate: -50%;
+  text-align: center;
+}
+.caption h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+.caption small {
+  font: 11px monospace;
+  color: var(--lime);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.caption p {
+  color: #c3c4c5;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 8px auto 0;
+  text-wrap: balance;
+}
+.film .print,
+.film .ffl-photo img {
+  object-fit: contain;
+  background: #efebdf;
+}
+.film .ffl-open .ffl-in {
+  width: min(200%, 80vw);
+  height: auto;
+  aspect-ratio: 1.57;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation: unfold 0.44s 0.42s both;
+}
+@keyframes unfold {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.film-play {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 76%;
+  translate: -50% -50%;
+  background: var(--lime);
+  color: #161616;
+  width: clamp(38px, 5vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px #0002;
+}
+.film-play svg {
+  width: 42%;
+  height: auto;
+}
+.film .ffl-photo:hover .film-play {
+  background: white;
+}
+@media (max-width: 799px) {
+  .spread .project-folder {
+    top: 134px;
+    bottom: 32px;
+  }
+  .caption h2 {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .caption p {
+    font-size: 14px;
+  }
+  .caption {
+    top: 18px;
+  }
+  article .ffl-hint {
+    bottom: -14px !important;
+  }
+}
+@media (max-width: 799px) and (max-height: 620px) {
+  .spread article {
+    overflow-y: auto;
+  }
+  .spread .project-folder {
+    height: 410px;
+    bottom: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film .ffl-open .ffl-in {
+    animation: none;
+  }
 }
 article .ffl-hint {
   background: #242525;
@@ -449,7 +565,7 @@ body:has(dialog[open]) {
     height: 100dvh;
     margin: 0;
     background: #171819;
-    z-index: 5;
+    z-index: 60;
   }
   body:has(.spread) {
     overflow: hidden;
@@ -470,7 +586,10 @@ body:has(dialog[open]) {
   z-index: 51;
   width: 8.6em;
 }
-.brand-lockup svg { width: 100%; height: auto; }
+.brand-lockup svg {
+  width: 100%;
+  height: auto;
+}
 .brand-intro {
   position: fixed;
   inset: 0;
@@ -482,7 +601,8 @@ body:has(dialog[open]) {
   width: min(84vw, 1040px);
   aspect-ratio: 4644.65951 / 616;
 }
-.brand-intro-canvas, .brand-intro-canvas svg {
+.brand-intro-canvas,
+.brand-intro-canvas svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -494,7 +614,9 @@ body:has(dialog[open]) {
   z-index: 40;
   transition: opacity 450ms ease 650ms;
 }
-.brand-curtain.is-leaving { opacity: 0; }
+.brand-curtain.is-leaving {
+  opacity: 0;
+}
 .intro-skip {
   position: absolute;
   right: var(--pad);
@@ -505,5 +627,10 @@ body:has(dialog[open]) {
   border-radius: 32px;
   font-size: 14px;
 }
-.intro-skip span { margin-left: 12px; color: var(--lime); }
-.intro-skip:hover { background: #ffffff21; }
+.intro-skip span {
+  margin-left: 12px;
+  color: var(--lime);
+}
+.intro-skip:hover {
+  background: #ffffff21;
+}
