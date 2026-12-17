@@ -34,7 +34,7 @@ function series(
 ) {
   return {
     layout: id === "boots" ? "" : "models",
-    name: objects ? "Предметная съёмка" : "AI-модели",
+    name: objects ? ("Предметная съёмка" as const) : ("AI-модели" as const),
     icon: objects ? Box : ScanFace,
     title,
     description,
@@ -52,6 +52,7 @@ function film(
   description: string,
   duration: string,
   layout = "",
+  notice = "",
 ) {
   return {
     name: "Видео",
@@ -59,29 +60,22 @@ function film(
     title,
     description,
     duration,
+    notice,
     layout,
     video: base + "lookbook/" + id + ".mp4",
     sheets: [{ image: base + "lookbook/" + id + ".webp", title }],
   };
 }
-const projects = [
-  series(
-    "training",
-    "Тренировка",
-    "Две площадки для одной коллекции футболок. На улице силуэт выделяется на фоне синего неба, в зале свет скользит по плечам.",
-    ["На корте", "На солнце", "В зале", "Разминка"],
-  ),
+const projects: (
+  | ReturnType<typeof series>
+  | ReturnType<typeof film>
+  | ReturnType<typeof designProject>
+)[] = [
   series(
     "navy",
     "Navy",
     "Тёмно-синий костюм в движении. От общего плана с мячом до крупного плана воротника и швов.",
     ["С мячом", "Подача", "Воротник", "В движении"],
-  ),
-  series(
-    "strength",
-    "Силовая",
-    "Чёрная форма в светлой студии. Боковой свет от окна подчёркивает посадку футболки в движении и в паузах между подходами.",
-    ["Подъём гантели", "В полный рост", "Вид со спины", "Перерыв"],
   ),
   series(
     "volley",
@@ -115,10 +109,13 @@ const projects = [
     "GoodSports",
     "Новогодний ролик для GoodSports. Грузовик с подарками едет по заснеженному городу, а на площади уже ждут Санту.",
     "00:34",
+    "",
+    "Делал ролик на скорую руку, поэтому в финальной версии остались шероховатости.",
   ),
   {
     duration: "00:05",
     layout: "logo-film",
+    notice: "",
     name: "Видео",
     title: "SHERIPOV",
     description:
@@ -130,63 +127,73 @@ const projects = [
     ],
   },
   designProject(
-    "Beauty Lab",
-    "Сайт салона красоты. Услугу можно выбрать прямо в каталоге и перейти к записи в два клика.",
-    [
-      "beautylab-1-main",
-      "beautylab-2-catalog",
-      "beautylab-3-service",
-      "beautylab-4-contacts",
-    ],
-    ["Главная", "Каталог", "Услуга", "Контакты"],
+    "site",
+    "Портфолио",
+    "Мой сайт о графическом и интерфейсном дизайне. На первом экране оживает монограмма SH, дальше можно посмотреть проекты, изучить мой опыт и выбрать услугу.",
+    "design",
+    ["Главная", "Опыт", "Услуги", "Контакты"],
+    "В разработке",
   ),
   designProject(
-    "В. Шарангович",
-    "Сайт о художнике Василе Шаранговиче. Из общей галереи зритель может перейти к отдельной картине и рассмотреть её крупнее.",
-    ["vasil-1-intro", "vasil-2-home", "vasil-3-card", "vasil-4-works"],
-    ["Обложка", "Главная", "Картина", "Галерея"],
+    "catalog",
+    "GoodSports",
+    "Главная страница каталога спортивных товаров. Из новинок, подборок обуви и списка брендов можно сразу перейти к нужной экипировке.",
+    "goodsports-catalog",
+    ["Главная", "Подборки", "Хиты продаж", "Категории"],
+    "В разработке",
   ),
   designProject(
-    "Мультиварка",
-    "Мобильный интерфейс мультиварки. На четырёх экранах показаны выбор режима, настройка времени и ход приготовления.",
-    [
-      "multivarka-1-intro",
-      "multivarka-2-setup",
-      "multivarka-3-process",
-      "multivarka-4-settings",
-    ],
-    ["Старт", "Режим", "Готовка", "Настройки"],
+    "class",
+    "Class Control",
+    "С нуля создал приложение для гибридных уроков с помощью вайбкодинга. Учитель видит экраны класса, ведёт трансляцию и рисует на доске. Проверил подключение трёх учеников через браузер, обмен сообщениями и синхронизацию доски.",
+    null,
+    ["Вход", "Панель учителя", "Доска", "Ученик"],
+    "Electron · WebRTC",
   ),
   designProject(
-    "YoToys",
-    "Регистрация в YoToys. Один и тот же экран показан в макете телефона и крупным планом, чтобы можно было рассмотреть поля формы.",
-    ["yotoys-1-mockup", "yotoys-2-screen"],
-    ["На телефоне", "Регистрация"],
+    "team",
+    "GoodSports Team",
+    "Сделал этот лендинг за 20 минут, чтобы показать, как быстро могу собрать сайт для бренда. Команда выбирает форму, смотрит оптовые условия и оставляет заявку на нанесение номеров и герба.",
+    "goodsports-team-redesign",
+    ["Главная", "Условия", "Форма", "Команды"],
+    "Демо · 20 минут",
   ),
-  designProject(
-    "Оплата картой",
-    "Мобильная форма оплаты. Два ракурса показывают расположение полей карты и кнопки подтверждения на экране телефона.",
-    ["checkout-2-screen", "checkout-1-mockup"],
-    ["Форма", "На телефоне"],
+  series(
+    "shell",
+    "Ветровки",
+    "Три цвета, один студийный свет. На крупных планах видны крой плеча и воротник, в полный рост — длина и посадка ветровки.",
+    ["Профиль", "Воротник", "Чёрная модель", "Синяя модель"],
+  ),
+  series(
+    "strength",
+    "Силовая",
+    "Чёрная форма в светлой студии. Боковой свет от окна подчёркивает посадку футболки в движении и в паузах между подходами.",
+    ["Подъём гантели", "В полный рост", "Вид со спины", "Перерыв"],
   ),
 ];
 function designProject(
+  id: string,
   title: string,
   description: string,
-  files: string[],
+  repo: string | null,
   titles: string[],
+  status: string,
 ) {
   return {
     title,
     description,
-    layout: "",
-    name: "Дизайн",
+    status,
+    layout: "screens " + id,
+    name: "Дизайн" as const,
     icon: PanelsTopLeft,
     video: undefined,
-
-    sheets: files.map((file, i) => ({
-      image: base + "content/work/" + file + ".webp",
-      title: titles[i],
+    url: repo
+      ? "https://suleyman-sheripov.github.io/" + repo + "/"
+      : "https://github.com/suleyman-sheripov/ClassControl-by-Kilus",
+    linkText: repo ? "Открыть сайт" : "Код на GitHub",
+    sheets: titles.map((title, i) => ({
+      image: base + "lookbook/" + id + "-" + (i + 1) + ".webp",
+      title,
       code: number(i),
     })),
   };
@@ -240,6 +247,7 @@ function ProjectFolder({
         subtitle={projectInfo(p)}
         sheets={p.sheets}
         video={!!p.video}
+        landscape={"url" in p}
         openLabel="Открыть"
         closeLabel="Закрыть папку"
         tint="#c3ff45"
@@ -251,13 +259,8 @@ function ProjectFolder({
   );
 }
 function projectInfo(p: (typeof projects)[number]) {
-  return p.video
-    ? "Видео · " + p.duration
-    : p.name !== "Дизайн"
-      ? "04 фото"
-      : p.sheets.length === 2
-        ? "02 макета · UI/UX"
-        : "04 макета · UI/UX";
+  if ("status" in p) return p.status;
+  return p.video ? "Видео · " + p.duration : "04 фото";
 }
 export function Portfolio() {
   const [stage, setStage] = useState(() =>
@@ -437,7 +440,18 @@ export function Portfolio() {
               <h2>
                 {p.title} <small>{projectInfo(p)}</small>
               </h2>
+              {"notice" in p && p.notice && (
+                <p className="notice">
+                  <strong>Внимание!</strong> {p.notice}
+                </p>
+              )}
               <p>{p.description}</p>
+              {"url" in p && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  {p.linkText}
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
             </div>
           )}
           {!opened && (
@@ -484,7 +498,12 @@ export function Portfolio() {
                   <ArrowLeft />
                 </button>
               )}
-              <span>{p.sheets[view].title}</span>
+              <span>
+                {p.sheets[view].title}
+                {"notice" in p && p.notice && (
+                  <small className="notice">Внимание! {p.notice}</small>
+                )}
+              </span>
               {!p.video && (
                 <button aria-label="Вперёд" onClick={() => move(1)}>
                   <ArrowRight />

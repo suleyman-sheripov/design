@@ -42,6 +42,7 @@ export type FrostedFolderLookbookProps = {
   onOpenChange?: (open: boolean) => void;
   onView?: (index: number) => void;
   video?: boolean;
+  landscape?: boolean;
   height?: string;
   className?: string;
 };
@@ -104,7 +105,8 @@ const STACK = [
 ];
 const SPREAD_R = [-3, 1.6, -1.4, 2.8];
 
-function layoutFor(W: number, H: number, n: number) {
+function layoutFor(W: number, H: number, n: number, landscape: boolean) {
+  const ratio = landscape ? 0.79 : PRINT_RATIO;
   const compact = W < 800;
   const g = compact ? 16 : W < 1100 ? 40 : 56;
   const vp = compact ? 18 : 28;
@@ -123,20 +125,23 @@ function layoutFor(W: number, H: number, n: number) {
   const fw = Math.round(fh * ASPECT);
   const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 };
   // prints keep one size, in the folder and on the table
-  const cols = compact ? 2 : Math.max(1, n);
+  const cols = compact || landscape ? 2 : Math.max(1, n);
   const rows = Math.ceil(Math.max(1, n) / cols);
   const gap = Math.max(12, Math.round(fw * 0.06));
   // a turned print is wider than its box: keep the turned corners inside the gutter too
-  const turn =
-    Math.sin(((compact ? 1.5 : 3) * Math.PI) / 180) * (PRINT_RATIO / 2);
+  const turn = Math.sin(((compact ? 1.5 : 3) * Math.PI) / 180) * (ratio / 2);
   const pw = Math.floor(
     Math.min(
       (W - g * 2 - gap * (cols - 1)) / (cols + turn * 2),
-      fw * 0.66,
-      compact ? (fh * 1.1 - gap * (rows - 1)) / rows / PRINT_RATIO : fw,
+      fw * (landscape ? 0.88 : 0.66),
+      compact || landscape
+        ? (fh * (landscape && !compact ? 0.96 : 1.1) - gap * (rows - 1)) /
+            rows /
+            ratio
+        : fw,
     ),
   );
-  const ph = Math.round(pw * PRINT_RATIO);
+  const ph = Math.round(pw * ratio);
   const cards = [];
   for (let i = 0; i < n; i++) {
     const c = i % cols;
@@ -383,6 +388,7 @@ export function FrostedFolderLookbook({
   onOpenChange,
   onView,
   video,
+  landscape = false,
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
@@ -531,7 +537,7 @@ export function FrostedFolderLookbook({
     const ro = new ResizeObserver((entries) => {
       const r = entries[0].contentRect;
       if (r.width < 10 || r.height < 10) return;
-      const lay = layoutFor(r.width, r.height, n);
+      const lay = layoutFor(r.width, r.height, n, landscape);
       m.current.L = lay;
       if (m.current.S.prints.length !== n)
         m.current.S = restState(n, m.current.open);
@@ -544,7 +550,7 @@ export function FrostedFolderLookbook({
       cancelAnimationFrame(state.raf);
       state.raf = 0;
     };
-  }, [n, kick]);
+  }, [n, kick, landscape]);
 
   React.useLayoutEffect(() => {
     paint();
@@ -747,7 +753,11 @@ export function FrostedFolderLookbook({
                 <span className="legend">
                   <strong
                     style={
-                      title.length > 10 ? { fontSize: "6.6cqw" } : undefined
+                      title.length > 14
+                        ? { fontSize: "6.2cqw" }
+                        : title.length > 10
+                          ? { fontSize: "6.6cqw" }
+                          : undefined
                     }
                   >
                     {title}
