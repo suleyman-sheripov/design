@@ -349,7 +349,7 @@ export function Portfolio() {
       {entering && <Curtain leaving={stage === "landing"} />}
       {stage === "intro" && <Intro onDone={finishIntro} />}
       <header inert={entering}>
-        <a className="brand" href={base}>
+        <a className="brand" href={base + "ai/"}>
           {stage !== "intro" && <Lockup animated aria-hidden="true" />}
           Suleyman Sheripov
         </a>
