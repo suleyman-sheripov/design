@@ -672,7 +672,23 @@ body:has(dialog[open]) {
   border: 1px solid #c0fa5070;
   font-size: 14px;
 }
-.caption a:hover {
+@keyframes link-pulse {
+  0%, 45%, 100% {
+    box-shadow: 0 0 0 0 #c0fa5000;
+  }
+  15%, 32% {
+    border-color: var(--lime);
+    background-color: #c0fa5022;
+    box-shadow: 0 0 0 5px #c0fa5014;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caption a:not(:hover):not(:focus-visible) {
+    animation: link-pulse 3.6s ease-in-out 0.9s infinite;
+  }
+}
+.caption a:hover,
+.caption a:focus-visible {
   color: #121313;
   background: var(--lime);
 }
